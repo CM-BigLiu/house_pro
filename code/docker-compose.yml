@@ -1,0 +1,62 @@
+services:
+  housepro-mysql:
+    image: mysql:8.0
+    container_name: housepro-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Shanghai
+    volumes:
+      - ./sql/house_pro.sql:/docker-entrypoint-initdb.d/house_pro.sql:ro
+      - housepro-mysql-data:/var/lib/mysql
+    networks:
+      - housepro-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  housepro-server:
+    build: ./server
+    image: housepro-server:1.0.0
+    container_name: housepro-server
+    environment:
+      DB_HOST: housepro-mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: root
+    ports:
+      - "28080:8080"   # 宿主 8080/18080 已被占用，改用 28080
+    depends_on:
+      housepro-mysql:
+        condition: service_healthy
+    networks:
+      - housepro-net
+
+  housepro-c-web:
+    build: ./c-web
+    image: housepro-c-web:1.0.0
+    container_name: housepro-c-web
+    ports:
+      - "8081:80"
+    depends_on:
+      - housepro-server
+    networks:
+      - housepro-net
+
+  housepro-admin-web:
+    build: ./admin-web
+    image: housepro-admin-web:1.0.0
+    container_name: housepro-admin-web
+    ports:
+      - "8082:80"
+    depends_on:
+      - housepro-server
+    networks:
+      - housepro-net
+
+networks:
+  housepro-net:
+
+volumes:
+  housepro-mysql-data:

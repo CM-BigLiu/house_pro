@@ -1,0 +1,206 @@
+/* ===== 基础与主题（链家绿 #00AE66 系） ===== */
+:root {
+  --green: #00AE66;
+  --green-dark: #009b5c;
+  --green-light: #e8f8f1;
+  --price-red: #f15044;
+  --text-main: #222;
+  --text-sub: #666;
+  --text-light: #999;
+  --bg-page: #f4f5f6;
+  --border: #e8e8e8;
+  /* Element Plus 主色覆盖为链家绿 */
+  --el-color-primary: #00AE66;
+  --el-color-primary-light-3: #40c28c;
+  --el-color-primary-light-5: #73d3ad;
+  --el-color-primary-light-7: #a6e4cd;
+  --el-color-primary-light-8: #c4ecdd;
+  --el-color-primary-light-9: #e8f8f1;
+  --el-color-primary-dark-2: #009b5c;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+  color: var(--text-main);
+  background: var(--bg-page);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; }
+ul, li { list-style: none; }
+.container { width: 1180px; margin: 0 auto; }
+.link-green { color: var(--green); cursor: pointer; }
+
+/* ===== 顶部导航 ===== */
+.header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+.header-inner { display: flex; align-items: center; height: 60px; gap: 20px; }
+.logo { font-size: 24px; font-weight: 800; color: var(--green); letter-spacing: .5px; flex: none; }
+.logo span { color: var(--text-main); }
+.city-select { width: 96px; flex: none; }
+.nav { display: flex; flex: 1; }
+.nav a { padding: 0 16px; height: 60px; line-height: 60px; font-size: 15px; color: var(--text-sub); position: relative; }
+.nav a:hover { color: var(--green); }
+.nav a.on { color: var(--green); font-weight: 600; }
+.nav a.on::after { content: ''; position: absolute; left: 16px; right: 16px; bottom: 0; height: 3px; background: var(--green); border-radius: 2px; }
+.user-area { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text-sub); flex: none; }
+.user-area a:hover { color: var(--green); }
+.user-area .nick { color: var(--green); font-weight: 600; }
+.user-area .logout { cursor: pointer; color: var(--text-light); }
+.user-area .logout:hover { color: var(--price-red); }
+
+/* ===== 底部 ===== */
+.footer { margin-top: 48px; background: #2b3238; color: #9aa5ad; }
+.footer-inner { padding: 28px 0; text-align: center; font-size: 13px; line-height: 1.9; }
+.footer .f-title { color: #fff; font-weight: 600; }
+
+/* ===== 面包屑 ===== */
+.breadcrumb { padding: 16px 0; color: var(--text-light); font-size: 13px; }
+.breadcrumb a:hover { color: var(--green); }
+.breadcrumb .sep { margin: 0 8px; }
+
+/* ===== 筛选面板 ===== */
+.filter-panel { background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 8px 20px; }
+.filter-row { display: flex; padding: 10px 0; border-bottom: 1px dashed #f0f0f0; }
+.filter-row:last-child { border-bottom: none; }
+.filter-label { flex: none; width: 64px; color: var(--text-light); padding-top: 4px; }
+.filter-options { flex: 1; display: flex; flex-wrap: wrap; align-items: center; }
+.filter-options .opt { padding: 4px 12px; margin-right: 8px; margin-bottom: 4px; border-radius: 3px; cursor: pointer; color: var(--text-sub); }
+.filter-options .opt:hover { color: var(--green); }
+.filter-options .opt.on { background: var(--green); color: #fff; }
+.range-inputs { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; }
+.range-inputs input { width: 76px; height: 28px; border: 1px solid var(--border); border-radius: 3px; padding: 0 8px; outline: none; }
+.range-inputs input:focus { border-color: var(--green); }
+.range-inputs button { height: 28px; padding: 0 12px; border: none; border-radius: 3px; background: var(--green); color: #fff; cursor: pointer; }
+.kw-box { display: flex; gap: 8px; }
+.kw-box input { width: 300px; height: 32px; border: 1px solid var(--border); border-radius: 3px; padding: 0 10px; outline: none; }
+.kw-box input:focus { border-color: var(--green); }
+.kw-box button { height: 32px; padding: 0 18px; border: none; border-radius: 3px; background: var(--green); color: #fff; cursor: pointer; }
+
+/* ===== 排序栏 ===== */
+.sort-bar { display: flex; align-items: center; background: #fff; border: 1px solid var(--border); border-radius: 6px; margin-top: 16px; padding: 0 20px; height: 48px; }
+.sort-item { margin-right: 28px; cursor: pointer; color: var(--text-sub); }
+.sort-item:hover { color: var(--green); }
+.sort-item.on { color: var(--green); font-weight: 600; }
+.result-count { margin: 14px 2px; color: var(--text-sub); }
+.result-count b { color: var(--price-red); font-size: 18px; margin: 0 4px; }
+
+/* ===== 空态 / 分页 ===== */
+.empty { background: #fff; border-radius: 6px; padding: 80px 0; text-align: center; color: var(--text-light); }
+.page-wrap { display: flex; justify-content: center; margin: 24px 0 8px; }
+
+/* ===== 详情页 ===== */
+.detail-main { display: flex; gap: 24px; background: #fff; border-radius: 6px; padding: 24px; }
+.gallery { width: 560px; flex: none; }
+.gallery .big { width: 560px; height: 400px; border-radius: 6px; overflow: hidden; background: #eef1f3; }
+.gallery .big img { width: 100%; height: 100%; object-fit: cover; }
+.gallery .thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.gallery .thumbs img { width: 88px; height: 64px; object-fit: cover; border-radius: 4px; cursor: pointer; border: 2px solid transparent; background: #eef1f3; }
+.gallery .thumbs img.on { border-color: var(--green); }
+.detail-side { flex: 1; min-width: 0; }
+.detail-side h1 { font-size: 22px; line-height: 1.4; }
+.tag { display: inline-block; padding: 2px 8px; margin: 8px 6px 0 0; font-size: 12px; color: var(--green); background: var(--green-light); border-radius: 3px; }
+.tag.rent-type { color: #b26a00; background: #fff4e0; }
+.price-box { display: flex; align-items: baseline; gap: 16px; margin: 18px 0; padding: 16px 20px; background: #fbf6f4; border-radius: 6px; }
+.price-box .total { font-size: 34px; color: var(--price-red); font-weight: 700; }
+.price-box .total i { font-style: normal; font-size: 16px; margin-left: 2px; }
+.price-box .unit { color: var(--text-sub); }
+.core-list { display: flex; flex-wrap: wrap; margin: 12px 0; }
+.core-list li { width: 33.33%; padding: 8px 0; }
+.core-list label { display: block; color: var(--text-light); font-size: 12px; margin-bottom: 4px; }
+.actions { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.actions .report { color: var(--text-light); font-size: 12px; cursor: pointer; margin-left: auto; }
+.actions .report:hover { color: var(--price-red); }
+.agent-card { display: flex; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: 6px; padding: 14px 16px; margin-top: 8px; }
+.agent-card .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--green); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; flex: none; }
+.agent-card .a-info { flex: 1; min-width: 0; }
+.agent-card .a-name { font-weight: 600; font-size: 15px; }
+.agent-card .a-name .a-title { font-size: 12px; color: var(--text-light); font-weight: 400; margin-left: 8px; }
+.agent-card .a-store { color: var(--text-sub); font-size: 12px; margin-top: 2px; }
+.agent-card .a-score { color: #ff9a00; font-size: 12px; margin-top: 2px; }
+.agent-card .a-phone { color: var(--green); font-weight: 700; font-size: 16px; flex: none; }
+
+.section { background: #fff; border-radius: 6px; padding: 24px; margin-top: 20px; }
+.section > h2 { font-size: 18px; margin-bottom: 16px; padding-left: 10px; border-left: 4px solid var(--green); }
+.attr-table { width: 100%; border-collapse: collapse; }
+.attr-table td { padding: 10px 12px; border: 1px solid #f0f0f0; }
+.attr-table td.k { width: 120px; background: #fafafa; color: var(--text-light); }
+.attr-table .price-red { color: var(--price-red); font-weight: 600; }
+
+/* 调价历史时间线 */
+.timeline { position: relative; padding-left: 18px; }
+.timeline::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 2px; background: #e8e8e8; }
+.tl-item { position: relative; padding: 8px 0 16px 16px; }
+.tl-item:last-child { padding-bottom: 4px; }
+.tl-item::before { content: ''; position: absolute; left: -18px; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--green); border: 2px solid #fff; box-shadow: 0 0 0 2px var(--green-light); }
+.tl-price { font-weight: 600; }
+.tl-price .down { color: var(--green); margin-left: 8px; font-weight: 400; }
+.tl-price .up { color: var(--price-red); margin-left: 8px; font-weight: 400; }
+.tl-time { color: var(--text-light); font-size: 12px; margin-top: 4px; }
+
+/* 小区信息卡 */
+.community-card { display: flex; justify-content: space-between; align-items: center; }
+.community-card .c-name { font-size: 16px; font-weight: 600; }
+.community-card .c-meta { color: var(--text-sub); margin-top: 6px; line-height: 1.8; }
+.community-card .c-price { text-align: right; flex: none; margin-left: 24px; }
+.community-card .c-price .num { color: var(--price-red); font-size: 24px; font-weight: 700; }
+.community-card .c-price .lab { color: var(--text-light); font-size: 12px; }
+
+/* 同小区推荐 */
+.rel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.rel-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; cursor: pointer; transition: box-shadow .2s; }
+.rel-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+.rel-card img { width: 100%; height: 120px; object-fit: cover; background: #eef1f3; }
+.rel-card .r-info { padding: 10px; }
+.rel-card .r-title { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rel-card .r-meta { color: var(--text-light); font-size: 12px; margin-top: 4px; }
+.rel-card .r-price { color: var(--price-red); font-weight: 700; margin-top: 6px; }
+
+/* ===== 登录页 ===== */
+.login-page { min-height: calc(100vh - 60px); display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #00AE66 0%, #00915a 100%); padding: 40px 0; }
+.login-card { width: 400px; background: #fff; border-radius: 8px; padding: 32px 36px 28px; box-shadow: 0 12px 40px rgba(0,0,0,.18); }
+.login-logo { text-align: center; font-size: 26px; font-weight: 800; color: var(--green); margin-bottom: 12px; }
+.login-card .full-btn { width: 100%; margin-top: 4px; }
+.login-tip { text-align: center; color: var(--text-light); font-size: 12px; margin-top: 16px; }
+
+/* ===== 个人中心 ===== */
+.user-page { display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; }
+.user-side { width: 220px; flex: none; background: #fff; border-radius: 6px; padding-bottom: 12px; }
+.u-info { text-align: center; padding: 24px 0 16px; border-bottom: 1px solid #f4f4f4; }
+.u-avatar { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; background: var(--green); color: #fff; font-size: 26px; display: flex; align-items: center; justify-content: center; }
+.u-nick { font-weight: 600; }
+.u-phone { color: var(--text-light); font-size: 12px; margin-top: 4px; }
+.u-menu div { padding: 13px 24px; cursor: pointer; color: var(--text-sub); border-left: 3px solid transparent; }
+.u-menu div:hover { color: var(--green); }
+.u-menu div.on { color: var(--green); background: var(--green-light); border-left-color: var(--green); font-weight: 600; }
+.user-main { flex: 1; min-width: 0; background: #fff; border-radius: 6px; padding: 20px 24px; min-height: 480px; }
+.um-head { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.fav-item { position: relative; }
+.fav-item .fav-cancel { position: absolute; right: 16px; top: 16px; z-index: 2; }
+.appt-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px; border-bottom: 1px solid #f4f4f4; }
+.appt-item:last-child { border-bottom: none; }
+.appt-title { font-weight: 600; cursor: pointer; }
+.appt-title:hover { color: var(--green); }
+.appt-meta { color: var(--text-sub); margin-top: 6px; font-size: 13px; }
+.appt-remark { color: var(--text-light); margin-top: 4px; font-size: 12px; }
+.appt-side { display: flex; align-items: center; gap: 12px; flex: none; }
+.form-tip { margin-left: 12px; color: var(--text-light); font-size: 12px; }
+
+/* ===== 小区列表/详情 ===== */
+.comm-list { background: #fff; border-radius: 6px; }
+.comm-item { display: flex; align-items: center; padding: 18px 20px; border-bottom: 1px solid #f4f4f4; cursor: pointer; }
+.comm-item:last-child { border-bottom: none; }
+.comm-item:hover { background: #fafcfc; }
+.comm-item:hover .cm-name { color: var(--green); }
+.cm-main { flex: 1; min-width: 0; }
+.cm-name { font-size: 16px; font-weight: 600; }
+.cm-meta { color: var(--text-sub); font-size: 13px; margin-top: 6px; }
+.cm-price { text-align: right; flex: none; margin-left: 16px; }
+.cm-price .num { color: var(--price-red); font-size: 22px; font-weight: 700; }
+.cm-price .lab { color: var(--text-light); font-size: 12px; }
+.cd-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+.cd-stat { background: #fff; border-radius: 6px; padding: 28px; text-align: center; cursor: pointer; transition: box-shadow .2s; }
+.cd-stat:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+.cd-stat .s-num { font-size: 32px; color: var(--green); font-weight: 700; }
+.cd-stat .s-lab { color: var(--text-sub); margin-top: 6px; }

@@ -1,0 +1,177 @@
+// 全局样式入口：先引入磐基云令牌（相对路径，不依赖 @ 别名）
+@import './tokens.less';
+
+// ============================================================
+// Element Plus 主题覆盖（CSS 变量方式，磐基云 UIUX v3.2.0）
+// ============================================================
+:root {
+  // ----- 主色 -----
+  --el-color-primary: @pj-primary;
+  --el-color-primary-light-3: #5ecfff;
+  --el-color-primary-light-5: #8cddff;
+  --el-color-primary-light-7: #baebff;
+  --el-color-primary-light-8: #d1f1ff;
+  --el-color-primary-light-9: @pj-primary-light;
+  --el-color-primary-dark-2: @pj-primary-active;
+
+  // ----- 功能色 -----
+  --el-color-success: @pj-success;
+  --el-color-success-light-3: #6cd999;
+  --el-color-success-light-5: #96e4b6;
+  --el-color-success-light-7: #c0efd3;
+  --el-color-success-light-8: #d5f4e2;
+  --el-color-success-light-9: #eafaf0;
+  --el-color-success-dark-2: #24a057;
+
+  --el-color-warning: @pj-warning;
+  --el-color-warning-light-3: #ffc34d;
+  --el-color-warning-light-5: #ffd480;
+  --el-color-warning-light-7: #ffe5b3;
+  --el-color-warning-light-8: #ffeecc;
+  --el-color-warning-light-9: #fff6e6;
+  --el-color-warning-dark-2: #cc8701;
+
+  --el-color-error: @pj-error;
+  --el-color-error-light-3: #ff9b86;
+  --el-color-error-light-5: #ffb8a9;
+  --el-color-error-light-7: #ffd4cb;
+  --el-color-error-light-8: #ffe2dc;
+  --el-color-error-light-9: #fff1ee;
+  --el-color-error-dark-2: #cc5a42;
+
+  --el-color-info: @pj-info;
+  --el-color-info-light-3: #5db1ff;
+  --el-color-info-light-5: #8cc8ff;
+  --el-color-info-light-7: #badeff;
+  --el-color-info-light-8: #d1e9ff;
+  --el-color-info-light-9: #e8f4ff;
+  --el-color-info-dark-2: #1373cc;
+
+  // ----- 文字 -----
+  --el-text-color-primary: @pj-text-title;
+  --el-text-color-regular: @pj-text-body;
+  --el-text-color-secondary: @pj-text-aux;
+  --el-text-color-placeholder: @pj-text-placeholder;
+  --el-text-color-disabled: #c0cdd2;
+
+  // ----- 边框 / 圆角 -----
+  --el-border-color: @pj-border-color;
+  --el-border-color-light: @pj-border-color;
+  --el-border-color-lighter: @pj-border-color-light;
+  --el-border-color-extra-light: #f5f8f9;
+  --el-border-radius-base: @pj-radius;
+  --el-border-radius-small: 2px;
+
+  // ----- 控件高度（32 / 24 / 40 三档） -----
+  --el-component-size: @pj-control-height;
+  --el-component-size-small: @pj-control-height-small;
+  --el-component-size-large: @pj-control-height-large;
+
+  // ----- 字体 -----
+  --el-font-family: @pj-font-family;
+
+  // ----- 表格 -----
+  --el-table-header-bg-color: #f7f9fa;
+  --el-table-header-text-color: @pj-text-title;
+  --el-table-border-color: @pj-border-color;
+  --el-table-row-hover-bg-color: @pj-bg-hover;
+
+  // ----- 菜单（浅色侧边导航） -----
+  --el-menu-bg-color: #ffffff;
+  --el-menu-text-color: @pj-text-body;
+  --el-menu-hover-bg-color: @pj-bg-hover;
+  --el-menu-active-color: @pj-primary;
+
+  // ============================================================
+  // 磐基云布局令牌（暴露为 CSS 变量，SFC 中以 var() 使用）
+  // ============================================================
+  --pj-primary: @pj-primary;
+  --pj-primary-hover: @pj-primary-hover;
+  --pj-primary-active: @pj-primary-active;
+  --pj-primary-light: @pj-primary-light;
+  --pj-success: @pj-success;
+  --pj-warning: @pj-warning;
+  --pj-error: @pj-error;
+  --pj-info: @pj-info;
+  --pj-text-title: @pj-text-title;
+  --pj-text-body: @pj-text-body;
+  --pj-text-aux: @pj-text-aux;
+  --pj-border-color: @pj-border-color;
+  --pj-radius: @pj-radius;
+  --pj-header-height: @pj-header-height;
+  --pj-sider-width: @pj-sider-width;
+  --pj-content-margin: @pj-content-margin;
+  --pj-card-padding: @pj-card-padding;
+  --pj-bg-page: @pj-bg-page;
+  --pj-bg-card: @pj-bg-card;
+  --pj-bg-hover: @pj-bg-hover;
+}
+
+// ============================================================
+// 基础全局样式
+// ============================================================
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: @pj-font-family;
+  font-size: 14px;
+  color: @pj-text-body;
+  background-color: @pj-bg-page;
+  -webkit-font-smoothing: antialiased;
+}
+
+// ============================================================
+// 通用布局辅助类（内容卡片：四周距 24px、内边距 20px）
+// ============================================================
+.page-wrap {
+  padding: @pj-content-margin;
+}
+
+.page-card {
+  background: @pj-bg-card;
+  border-radius: @pj-radius;
+  padding: @pj-card-padding;
+  border: 1px solid @pj-border-color;
+}
+
+.page-card + .page-card {
+  margin-top: @pj-content-margin;
+}
+
+// 列表页工具条
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  .filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+// 分页条
+.pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+// 弹窗底部说明文字
+.form-tip {
+  font-size: 12px;
+  color: @pj-text-aux;
+  line-height: 1.6;
+  margin-top: 4px;
+}

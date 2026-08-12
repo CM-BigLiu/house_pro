@@ -1,0 +1,31 @@
+# HousePro 服务端配置
+# 规范约定：端口 8080，接口统一前缀 /api（由各 Controller 的 @RequestMapping 声明）
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: house-pro-server
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 数据库连接，默认本机 root/root；
+    # 可用环境变量覆盖：DB_HOST / DB_PORT / DB_USER / DB_PASSWORD
+    # 例：DB_HOST=192.168.1.10 DB_PASSWORD=123456 java -jar house-pro-server.jar
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/house_pro?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jackson:
+    # 时区；LocalDateTime 的序列化/反序列化格式（yyyy-MM-dd HH:mm:ss）在 JacksonConfig 中统一注册
+    time-zone: Asia/Shanghai
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true   # 数据库下划线列名 <-> Java 驼峰字段
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+
+logging:
+  level:
+    com.housepro.server: info

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+target/
+*.jar
+*.class
+
+# Extracted jar leftovers
+BOOT-INF/
+META-INF/
+
+# Rebuild workspace
+tools/rebuild/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
